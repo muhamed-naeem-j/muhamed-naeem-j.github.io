@@ -141,3 +141,35 @@ footer {
         gap: 15px;
     }
 }
+ /* Contact Section Fix */
+
+#contact > div {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+}
+
+#contact .card {
+    background: #252b45;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #555;
+    width: auto;
+    box-sizing: border-box;
+}
+
+#contact .card h3 {
+    margin-bottom: 12px;
+}
+
+#contact .card a {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    #contact > div {
+        grid-template-columns: 1fr;
+    }
+}
