@@ -34,6 +34,139 @@ html {
 
 .landing h1 {
     font-size: clamp(48px, 9vw, 110px);
+    /* MAIN PORTFOLIO DESIGN */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050816;
+    color: #f8fafc;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5, 8, 22, 0.95);
+    backdrop-filter: blur(15px);
+    padding: 22px 7%;
+    border-bottom: 1px solid #26334d;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #e2e8f0;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #38e8ff;
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+section:not(.landing) {
+    padding: 90px 8%;
+    min-height: 50vh;
+    background: #080d20;
+    border-bottom: 1px solid #172554;
+}
+
+section h2 {
+    color: #38e8ff;
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+section p {
+    color: #cbd5e1;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.card {
+    background: linear-gradient(145deg, #111d38, #10102b);
+    border: 1px solid #33466d;
+    border-radius: 18px;
+    padding: 28px;
+    transition: 0.3s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #38e8ff;
+    box-shadow: 0 10px 35px #06b6d422;
+}
+
+.card h3 {
+    color: #38e8ff;
+    margin-bottom: 15px;
+}
+
+.card a {
+    display: inline-block;
+    color: white;
+    background: linear-gradient(90deg, #7c3aed, #2563eb);
+    padding: 11px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    section:not(.landing) {
+        padding: 60px 6%;
+    }
+
+    .landing h1 {
+        letter-spacing: -1px;
+    }
+}
     line-height: 1.1;
     font-weight: 900;
     color: white;
