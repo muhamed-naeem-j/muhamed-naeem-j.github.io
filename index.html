@@ -538,20 +538,46 @@ footer {
 
 <script>
 
+<script>
+
+let currentPage = "home";
+
 function showPage(pageId) {
+    if (pageId === currentPage) return;
 
-    document.querySelectorAll('.page').forEach(page => {
-        page.classList.remove('active');
-    });
+    history.pushState(
+        { page: pageId },
+        "",
+        "#" + pageId
+    );
 
-    document.getElementById(pageId).classList.add('active');
-
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
-
+    displayPage(pageId);
 }
+
+function displayPage(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    currentPage = pageId;
+
+    window.scrollTo(0, 0);
+}
+
+window.addEventListener("popstate", function(event) {
+    const pageId = event.state?.page || "home";
+    displayPage(pageId);
+});
+
+history.replaceState(
+    { page: "home" },
+    "",
+    "#home"
+);
+
+</script>
 
 </script>
 
