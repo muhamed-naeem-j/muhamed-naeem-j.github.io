@@ -355,3 +355,53 @@ section {
         font-size: 42px;
     }
 }
+/* FIX CERTIFICATE AND CONTACT PAGES */
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 60px 8%;
+    background: #080d1b;
+    color: white;
+}
+
+.page.active {
+    display: block !important;
+}
+
+.detail-page h2 {
+    color: #9c90ff;
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.detail-page > p {
+    color: #b8bfd2;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.detail-page .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.detail-page .card {
+    background: #121d33;
+    border: 1px solid #394565;
+    border-radius: 15px;
+    padding: 25px;
+    color: white;
+}
+
+.detail-page .card h3 {
+    color: #9c90ff;
+    margin-bottom: 12px;
+}
+
+.detail-page .card p {
+    color: #b8bfd2;
+    margin-bottom: 18px;
+}
