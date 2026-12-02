@@ -8,7 +8,6 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
-/* PORTFOLIO DESIGN */
 * {
     margin: 0;
     padding: 0;
@@ -21,6 +20,8 @@ body {
     color: white;
     font-family: Arial, sans-serif;
 }
+
+/* FIRST PAGE */
 
 .landing {
     min-height: 100vh;
@@ -67,8 +68,11 @@ body {
     background: linear-gradient(90deg,#9333ea,#2563eb);
     color: white;
     text-decoration: none;
+    border: none;
     border-radius: 30px;
     margin: 8px 5px;
+    cursor: pointer;
+    font-size: 15px;
     transition: .3s;
 }
 
@@ -77,7 +81,26 @@ body {
     box-shadow: 0 0 20px #9333ea;
 }
 
+/* NEXT PAGE TRANSITION */
+
+#main-content {
+    display: none;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 /* NAVIGATION */
+
 header {
     position: sticky;
     top: 0;
@@ -117,6 +140,7 @@ nav a:hover {
 }
 
 /* SECTIONS */
+
 section:not(.landing) {
     padding: 75px 8%;
     background: #0c0c20;
@@ -136,6 +160,7 @@ section p {
 }
 
 /* CARDS */
+
 .cards {
     display: grid;
     grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
@@ -167,6 +192,7 @@ section p {
 }
 
 /* FOOTER */
+
 footer {
     background: #080817;
     text-align: center;
@@ -198,22 +224,36 @@ footer {
 <body>
 
 <!-- FIRST PAGE -->
+
 <section id="home" class="landing">
     <div class="landing-content">
-       
-        <p class="welcome">WELCOME TO MY PORTFOLIO</p>
-         <h1>Muhamed Naeem J</h1>
-       
-        <p class="subtitle">COMPUTER SCIENCE ENGINEERING STUDENT</p>
 
-        <a href="#about" class="btn">EXPLORE</a>
+        <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+
+        <h1>Muhamed Naeem J</h1>
+
+        <p class="subtitle">
+            COMPUTER SCIENCE ENGINEERING STUDENT
+        </p>
+
+        <button class="btn" onclick="explorePortfolio()">
+            EXPLORE
+        </button>
+
     </div>
 </section>
 
+
+<!-- SECOND PAGE: FULL PORTFOLIO -->
+
+<div id="main-content">
+
 <!-- NAVIGATION -->
+
 <header>
 <nav>
     <h2 class="logo">MN</h2>
+
     <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#education">Education</a></li>
@@ -225,144 +265,235 @@ footer {
 </nav>
 </header>
 
+
 <!-- ABOUT -->
+
 <section id="about">
 <h2>About Me</h2>
+
 <p>
 Hello! I'm Muhamed Naeem J, a Computer Science Engineering
 student at Dhaanish Ahmed Institute of Technology.
 I am interested in programming, web development,
 Artificial Intelligence and emerging technologies.
 </p>
+
 <div class="cards">
+
     <div class="card">
         <h3>Career Objective</h3>
-        <p>To improve my technical knowledge and develop
-        innovative solutions through programming.</p>
+        <p>
+        To improve my technical knowledge and develop
+        innovative solutions through programming.
+        </p>
     </div>
+
     <div class="card">
         <h3>My Interests</h3>
-        <p>Web Development, Artificial Intelligence,
-        Software Development and Technology.</p>
+        <p>
+        Web Development, Artificial Intelligence,
+        Software Development and Technology.
+        </p>
     </div>
+
 </div>
 </section>
 
+
 <!-- EDUCATION -->
+
 <section id="education">
 <h2>Education</h2>
+
 <div class="cards">
+
     <div class="card">
         <h3>B.E. Computer Science Engineering</h3>
         <p>Dhaanish Ahmed Institute of Technology</p>
         <p>2025 – 2029</p>
         <p>Currently Pursuing – Second Year</p>
     </div>
+
 </div>
 </section>
+
 
 <!-- SKILLS -->
+
 <section id="skills">
 <h2>Technical Skills</h2>
+
 <div class="cards">
-    <div class="card"><h3>HTML</h3><p>Web Development</p></div>
-    <div class="card"><h3>CSS</h3><p>Web Designing</p></div>
-    <div class="card"><h3>Java</h3><p>Programming</p></div>
-    <div class="card"><h3>C Programming</h3><p>Programming Fundamentals</p></div>
+
+    <div class="card">
+        <h3>HTML</h3>
+        <p>Web Development</p>
+    </div>
+
+    <div class="card">
+        <h3>CSS</h3>
+        <p>Web Designing</p>
+    </div>
+
+    <div class="card">
+        <h3>Java</h3>
+        <p>Programming</p>
+    </div>
+
+    <div class="card">
+        <h3>C Programming</h3>
+        <p>Programming Fundamentals</p>
+    </div>
+
 </div>
 </section>
 
+
 <!-- PROJECTS -->
+
 <section id="projects">
 <h2>My Projects</h2>
+
 <p>My academic and personal projects.</p>
+
 <div class="cards">
 
     <div class="card">
         <h3>AI-Based Traffic Violation Detection System</h3>
-        <p>An AI-based project concept to identify traffic
-        rule violations through automated monitoring.</p>
+        <p>
+        An AI-based project concept to identify traffic
+        rule violations through automated monitoring.
+        </p>
     </div>
 
     <div class="card">
         <h3>Student Management System</h3>
-        <p>A system designed to organize and manage
-        student information efficiently.</p>
+        <p>
+        A system designed to organize and manage
+        student information efficiently.
+        </p>
     </div>
 
     <div class="card">
         <h3>Personal Portfolio Website</h3>
-        <p>A personal website showcasing my skills,
-        projects, achievements and contact details.</p>
+        <p>
+        A personal website showcasing my skills,
+        projects, achievements and contact details.
+        </p>
     </div>
 
 </div>
 </section>
 
+
 <!-- CERTIFICATES -->
+
 <section id="certificates">
 <h2>My Certificates</h2>
+
 <p>Courses and certifications I have completed.</p>
+
 <div class="cards">
 
     <div class="card">
         <h3>Build a Free Website with WordPress</h3>
         <p>Coursera Project Network</p>
-        <a class="btn" href="certificates/Course%20era%20Naeem%201.pdf" target="_blank">View Certificate</a>
+        <a class="btn"
+        href="certificates/Course%20era%20Naeem%201.pdf"
+        target="_blank">View Certificate</a>
     </div>
 
     <div class="card">
         <h3>User-Centric Computing for Human-Computer Interaction</h3>
         <p>NPTEL</p>
-        <a class="btn" href="certificates/Nptel%20certificate%20.pdf" target="_blank">View Certificate</a>
+        <a class="btn"
+        href="certificates/Nptel%20certificate%20.pdf"
+        target="_blank">View Certificate</a>
     </div>
 
     <div class="card">
         <h3>Getting Started with Microsoft Excel</h3>
         <p>Coursera</p>
-        <a class="btn" href="certificates/course%20era%20naeem%202.%20%281%29.jpg" target="_blank">View Certificate</a>
+        <a class="btn"
+        href="certificates/course%20era%20naeem%202.%20%281%29.jpg"
+        target="_blank">View Certificate</a>
     </div>
 
     <div class="card">
         <h3>Emergence of Artificial Intelligence, Machine Learning & Computing Powers</h3>
         <p>National Conference – NCEAIMLCP'25</p>
-        <a class="btn" href="certificates/Muhamed%20naeem.pdf" target="_blank">View Certificate</a>
+        <a class="btn"
+        href="certificates/Muhamed%20naeem.pdf"
+        target="_blank">View Certificate</a>
     </div>
 
 </div>
 </section>
 
+
 <!-- CONTACT -->
+
 <section id="contact">
 <h2>Contact Me</h2>
+
 <p>Let's connect and build something great!</p>
+
 <div class="cards">
 
     <div class="card">
         <h3>Email</h3>
         <p>muhamednaeem2007@gmail.com</p>
-        <a class="btn" href="mailto:muhamednaeem2007@gmail.com">Email Me</a>
+        <a class="btn"
+        href="mailto:muhamednaeem2007@gmail.com">
+        Email Me</a>
     </div>
 
     <div class="card">
         <h3>Phone</h3>
         <p>+91 9894538812</p>
-        <a class="btn" href="tel:+919894538812">Call Me</a>
+        <a class="btn"
+        href="tel:+919894538812">
+        Call Me</a>
     </div>
 
     <div class="card">
         <h3>LinkedIn</h3>
         <p>Connect with me professionally.</p>
-        <a class="btn" href="https://www.linkedin.com/in/muhamed-naeem-j-95155b452/" target="_blank">Visit LinkedIn</a>
+        <a class="btn"
+        href="https://www.linkedin.com/in/muhamed-naeem-j-95155b452/"
+        target="_blank">Visit LinkedIn</a>
     </div>
 
 </div>
 </section>
 
+
+<!-- FOOTER -->
+
 <footer>
 <p>© 2026 Muhamed Naeem J. All Rights Reserved.</p>
 <p>Designed & Developed by Muhamed Naeem J.</p>
 </footer>
+
+</div>
+
+
+<!-- EXPLORE FUNCTION -->
+
+<script>
+function explorePortfolio() {
+
+    document.getElementById("home").style.display = "none";
+
+    document.getElementById("main-content").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+</script>
 
 </body>
 </html>
