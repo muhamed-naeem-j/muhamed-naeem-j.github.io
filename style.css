@@ -355,3 +355,16 @@ section {
         font-size: 42px;
     }
 }
+.profile-heading {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-photo {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #00e5ff;
+}
