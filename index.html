@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Muhamed Naeem J | Portfolio</title>
 
-<link rel="stylesheet" href="style.css">
-
 <style>
 * {
     margin: 0;
@@ -21,11 +19,25 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* FIRST PAGE */
-
-.landing {
+.page {
+    display: none;
     min-height: 100vh;
-    display: flex;
+    animation: fadeIn .5s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* COVER PAGE */
+
+#home {
+    display: none;
     align-items: center;
     justify-content: center;
     text-align: center;
@@ -33,6 +45,10 @@ body {
     radial-gradient(circle at 20% 30%, #17174b, transparent 45%),
     radial-gradient(circle at 80% 70%, #32105c, transparent 45%),
     #080817;
+}
+
+#home.active {
+    display: flex;
 }
 
 .landing-content {
@@ -45,15 +61,8 @@ body {
     margin-bottom: 25px;
 }
 
-.landing h1 {
-    font-size: clamp(45px, 9vw, 100px);
-    line-height: 1.15;
-}
-
-.landing h1 span {
-    background: linear-gradient(90deg,#38e8ff,#a855f7);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+#home h1 {
+    font-size: clamp(42px, 9vw, 90px);
 }
 
 .subtitle {
@@ -62,14 +71,16 @@ body {
     letter-spacing: 2px;
 }
 
+/* BUTTONS */
+
 .btn {
     display: inline-block;
     padding: 13px 25px;
     background: linear-gradient(90deg,#9333ea,#2563eb);
     color: white;
-    text-decoration: none;
     border: none;
     border-radius: 30px;
+    text-decoration: none;
     margin: 8px 5px;
     cursor: pointer;
     font-size: 15px;
@@ -81,85 +92,92 @@ body {
     box-shadow: 0 0 20px #9333ea;
 }
 
-/* NEXT PAGE TRANSITION */
+/* MENU PAGE */
 
-#main-content {
-    display: none;
-    animation: fadeIn 0.8s ease;
+#menu {
+    padding: 45px 8%;
+    background:
+    radial-gradient(circle at top right,#25134b,transparent 40%),
+    #080817;
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* NAVIGATION */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(8,8,23,.96);
-    border-bottom: 1px solid #29294b;
-    padding: 20px 7%;
-}
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.logo {
+.heading {
+    text-align: center;
+    margin: 30px 0 15px;
     color: #38e8ff;
-    font-size: 22px;
+    font-size: 35px;
 }
 
-nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    list-style: none;
+.menu-subtitle {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 35px;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 22px;
+    max-width: 1000px;
+    margin: auto;
 }
 
-nav a:hover {
-    color: #38e8ff;
+.menu-card {
+    background: linear-gradient(145deg,#171735,#101027);
+    border: 1px solid #34345e;
+    border-radius: 16px;
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: .3s;
 }
 
-/* SECTIONS */
+.menu-card:hover {
+    transform: translateY(-7px);
+    border-color: #38e8ff;
+    box-shadow: 0 10px 25px #9333ea33;
+}
 
-section:not(.landing) {
-    padding: 75px 8%;
+.menu-card h3 {
+    color: #c084fc;
+    margin-bottom: 12px;
+    font-size: 21px;
+}
+
+.menu-card p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+/* DETAIL PAGES */
+
+.detail-page {
+    padding: 40px 8%;
+    min-height: 100vh;
     background: #0c0c20;
-    border-bottom: 1px solid #222244;
 }
 
-section h2 {
+.detail-heading {
     color: #38e8ff;
     font-size: 32px;
-    margin-bottom: 20px;
+    margin: 30px 0;
 }
 
-section p {
+.detail-page p {
     color: #cbd5e1;
     line-height: 1.8;
     margin-bottom: 12px;
 }
 
-/* CARDS */
+.back-btn {
+    background: linear-gradient(90deg,#9333ea,#2563eb);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 22px;
+    cursor: pointer;
+    font-size: 15px;
+}
 
 .cards {
     display: grid;
@@ -177,9 +195,8 @@ section p {
 }
 
 .card:hover {
-    transform: translateY(-7px);
+    transform: translateY(-5px);
     border-color: #a855f7;
-    box-shadow: 0 10px 25px #9333ea22;
 }
 
 .card h3 {
@@ -191,8 +208,6 @@ section p {
     font-size: 14px;
 }
 
-/* FOOTER */
-
 footer {
     background: #080817;
     text-align: center;
@@ -200,22 +215,9 @@ footer {
     color: #94a3b8;
 }
 
-@media(max-width:700px) {
-    header {
-        padding: 18px 5%;
-    }
-
-    nav {
-        flex-direction: column;
-    }
-
-    nav ul {
-        justify-content: center;
-        gap: 13px;
-    }
-
-    section:not(.landing) {
-        padding: 55px 6%;
+@media(max-width:600px) {
+    #menu, .detail-page {
+        padding: 30px 6%;
     }
 }
 </style>
@@ -223,11 +225,10 @@ footer {
 
 <body>
 
-<!-- FIRST PAGE -->
+<!-- PAGE 1: COVER -->
 
-<section id="home" class="landing">
+<div id="home" class="page active">
     <div class="landing-content">
-
         <p class="welcome">WELCOME TO MY PORTFOLIO</p>
 
         <h1>Muhamed Naeem J</h1>
@@ -236,263 +237,315 @@ footer {
             COMPUTER SCIENCE ENGINEERING STUDENT
         </p>
 
-        <button class="btn" onclick="explorePortfolio()">
+        <button class="btn" onclick="showPage('menu')">
             EXPLORE
         </button>
+    </div>
+</div>
+
+
+<!-- PAGE 2: MENU -->
+
+<div id="menu" class="page">
+
+    <h1 class="heading">MY PORTFOLIO</h1>
+    <p class="menu-subtitle">
+        Explore my profile and professional journey
+    </p>
+
+    <div class="menu-grid">
+
+        <div class="menu-card" onclick="showPage('about')">
+            <h3>About Me</h3>
+            <p>Know more about me</p>
+        </div>
+
+        <div class="menu-card" onclick="showPage('education')">
+            <h3>Education</h3>
+            <p>My academic background</p>
+        </div>
+
+        <div class="menu-card" onclick="showPage('skills')">
+            <h3>Skills</h3>
+            <p>My technical expertise</p>
+        </div>
+
+        <div class="menu-card" onclick="showPage('projects')">
+            <h3>Projects</h3>
+            <p>My development projects</p>
+        </div>
+
+        <div class="menu-card" onclick="showPage('certificates')">
+            <h3>Certificates</h3>
+            <p>My course certifications</p>
+        </div>
+
+        <div class="menu-card" onclick="showPage('contact')">
+            <h3>Contact</h3>
+            <p>Connect with me</p>
+        </div>
 
     </div>
-</section>
+
+    <footer>
+        <p>© 2026 Muhamed Naeem J</p>
+    </footer>
+
+</div>
 
 
-<!-- SECOND PAGE: FULL PORTFOLIO -->
+<!-- ABOUT PAGE -->
 
-<div id="main-content">
+<div id="about" class="page detail-page">
 
-<!-- NAVIGATION -->
+    <button class="back-btn" onclick="showPage('menu')">← Back</button>
 
-<header>
-<nav>
-    <h2 class="logo">MUHAMED NAEEM</h2>
+    <h2 class="detail-heading">About Me</h2>
 
-    <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#certificates">Certificates</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
-</nav>
-</header>
+    <p>
+    Hello! I'm Muhamed Naeem J, a Computer Science Engineering
+    student at Dhaanish Ahmed Institute of Technology.
+    I am interested in programming, web development,
+    Artificial Intelligence and emerging technologies.
+    </p>
 
+    <div class="cards">
 
-<!-- ABOUT -->
+        <div class="card">
+            <h3>Career Objective</h3>
+            <p>
+            To improve my technical knowledge and develop
+            innovative solutions through programming.
+            </p>
+        </div>
 
-<section id="about">
-<h2>About Me</h2>
+        <div class="card">
+            <h3>My Interests</h3>
+            <p>
+            Web Development, Artificial Intelligence,
+            Software Development and Technology.
+            </p>
+        </div>
 
-<p>
-Hello! I'm Muhamed Naeem J, a Computer Science Engineering
-student at Dhaanish Ahmed Institute of Technology.
-I am interested in programming, web development,
-Artificial Intelligence and emerging technologies.
-</p>
-
-<div class="cards">
-
-    <div class="card">
-        <h3>Career Objective</h3>
-        <p>
-        To improve my technical knowledge and develop
-        innovative solutions through programming.
-        </p>
-    </div>
-
-    <div class="card">
-        <h3>My Interests</h3>
-        <p>
-        Web Development, Artificial Intelligence,
-        Software Development and Technology.
-        </p>
     </div>
 
 </div>
-</section>
 
 
-<!-- EDUCATION -->
+<!-- EDUCATION PAGE -->
 
-<section id="education">
-<h2>Education</h2>
+<div id="education" class="page detail-page">
 
-<div class="cards">
+    <button class="back-btn" onclick="showPage('menu')">← Back</button>
 
-    <div class="card">
-        <h3>B.E. Computer Science Engineering</h3>
-        <p>Dhaanish Ahmed Institute of Technology</p>
-        <p>2025 – 2029</p>
-        <p>Currently Pursuing – Second Year</p>
+    <h2 class="detail-heading">Education</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>B.E. Computer Science Engineering</h3>
+            <p>Dhaanish Ahmed Institute of Technology</p>
+            <p>2025 – 2029</p>
+            <p>Currently Pursuing – Second Year</p>
+        </div>
+
     </div>
 
 </div>
-</section>
 
 
-<!-- SKILLS -->
+<!-- SKILLS PAGE -->
 
-<section id="skills">
-<h2>Technical Skills</h2>
+<div id="skills" class="page detail-page">
 
-<div class="cards">
+    <button class="back-btn" onclick="showPage('menu')">← Back</button>
 
-    <div class="card">
-        <h3>HTML</h3>
-        <p>Web Development</p>
-    </div>
+    <h2 class="detail-heading">Technical Skills</h2>
 
-    <div class="card">
-        <h3>CSS</h3>
-        <p>Web Designing</p>
-    </div>
+    <div class="cards">
 
-    <div class="card">
-        <h3>Java</h3>
-        <p>Programming</p>
-    </div>
+        <div class="card">
+            <h3>HTML</h3>
+            <p>Web Development</p>
+        </div>
 
-    <div class="card">
-        <h3>C Programming</h3>
-        <p>Programming Fundamentals</p>
-    </div>
+        <div class="card">
+            <h3>CSS</h3>
+            <p>Web Designing</p>
+        </div>
 
-</div>
-</section>
+        <div class="card">
+            <h3>Java</h3>
+            <p>Programming</p>
+        </div>
 
+        <div class="card">
+            <h3>C Programming</h3>
+            <p>Programming Fundamentals</p>
+        </div>
 
-<!-- PROJECTS -->
-
-<section id="projects">
-<h2>My Projects</h2>
-
-<p>My academic and personal projects.</p>
-
-<div class="cards">
-
-    <div class="card">
-        <h3>AI-Based Traffic Violation Detection System</h3>
-        <p>
-        An AI-based project concept to identify traffic
-        rule violations through automated monitoring.
-        </p>
-    </div>
-
-    <div class="card">
-        <h3>Student Management System</h3>
-        <p>
-        A system designed to organize and manage
-        student information efficiently.
-        </p>
-    </div>
-
-    <div class="card">
-        <h3>Personal Portfolio Website</h3>
-        <p>
-        A personal website showcasing my skills,
-        projects, achievements and contact details.
-        </p>
     </div>
 
 </div>
-</section>
 
 
-<!-- CERTIFICATES -->
+<!-- PROJECTS PAGE -->
 
-<section id="certificates">
-<h2>My Certificates</h2>
+<div id="projects" class="page detail-page">
 
-<p>Courses and certifications I have completed.</p>
+    <button class="back-btn" onclick="showPage('menu')">← Back</button>
 
-<div class="cards">
+    <h2 class="detail-heading">My Projects</h2>
 
-    <div class="card">
-        <h3>Build a Free Website with WordPress</h3>
-        <p>Coursera Project Network</p>
-        <a class="btn"
-        href="certificates/Course%20era%20Naeem%201.pdf"
-        target="_blank">View Certificate</a>
-    </div>
+    <p>My academic and personal projects.</p>
 
-    <div class="card">
-        <h3>User-Centric Computing for Human-Computer Interaction</h3>
-        <p>NPTEL</p>
-        <a class="btn"
-        href="certificates/Nptel%20certificate%20.pdf"
-        target="_blank">View Certificate</a>
-    </div>
+    <div class="cards">
 
-    <div class="card">
-        <h3>Getting Started with Microsoft Excel</h3>
-        <p>Coursera</p>
-        <a class="btn"
-        href="certificates/course%20era%20naeem%202.%20%281%29.jpg"
-        target="_blank">View Certificate</a>
-    </div>
+        <div class="card">
+            <h3>AI-Based Traffic Violation Detection System</h3>
+            <p>
+            An AI-based project concept to identify traffic
+            rule violations through automated monitoring.
+            </p>
+        </div>
 
-    <div class="card">
-        <h3>Emergence of Artificial Intelligence, Machine Learning & Computing Powers</h3>
-        <p>National Conference – NCEAIMLCP'25</p>
-        <a class="btn"
-        href="certificates/Muhamed%20naeem.pdf"
-        target="_blank">View Certificate</a>
+        <div class="card">
+            <h3>Student Management System</h3>
+            <p>
+            A system designed to organize and manage
+            student information efficiently.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Personal Portfolio Website</h3>
+            <p>
+            A personal website showcasing my skills,
+            projects, achievements and contact details.
+            </p>
+        </div>
+
     </div>
 
 </div>
-</section>
 
 
-<!-- CONTACT -->
+<!-- CERTIFICATES PAGE -->
 
-<section id="contact">
-<h2>Contact Me</h2>
+<div id="certificates" class="page detail-page">
 
-<p>Let's connect and build something great!</p>
+    <button class="back-btn" onclick="showPage('menu')">← Back</button>
 
-<div class="cards">
+    <h2 class="detail-heading">My Certificates</h2>
 
-    <div class="card">
-        <h3>Email</h3>
-        <p>muhamednaeem2007@gmail.com</p>
-        <a class="btn"
-        href="mailto:muhamednaeem2007@gmail.com">
-        Email Me</a>
-    </div>
+    <p>Courses and certifications I have completed.</p>
 
-    <div class="card">
-        <h3>Phone</h3>
-        <p>+91 9894538812</p>
-        <a class="btn"
-        href="tel:+919894538812">
-        Call Me</a>
-    </div>
+    <div class="cards">
 
-    <div class="card">
-        <h3>LinkedIn</h3>
-        <p>Connect with me professionally.</p>
-        <a class="btn"
-        href="https://www.linkedin.com/in/muhamed-naeem-j-95155b452/"
-        target="_blank">Visit LinkedIn</a>
+        <div class="card">
+            <h3>Build a Free Website with WordPress</h3>
+            <p>Coursera Project Network</p>
+            <a class="btn"
+            href="certificates/Course%20era%20Naeem%201.pdf"
+            target="_blank">View Certificate</a>
+        </div>
+
+        <div class="card">
+            <h3>User-Centric Computing for Human-Computer Interaction</h3>
+            <p>NPTEL</p>
+            <a class="btn"
+            href="certificates/Nptel%20certificate%20.pdf"
+            target="_blank">View Certificate</a>
+        </div>
+
+        <div class="card">
+            <h3>Getting Started with Microsoft Excel</h3>
+            <p>Coursera</p>
+            <a class="btn"
+            href="certificates/course%20era%20naeem%202.%20%281%29.jpg"
+            target="_blank">View Certificate</a>
+        </div>
+
+        <div class="card">
+            <h3>Emergence of Artificial Intelligence, Machine Learning & Computing Powers</h3>
+            <p>National Conference – NCEAIMLCP'25</p>
+            <a class="btn"
+            href="certificates/Muhamed%20naeem.pdf"
+            target="_blank">View Certificate</a>
+        </div>
+
     </div>
 
 </div>
-</section>
 
 
-<!-- FOOTER -->
+<!-- CONTACT PAGE -->
+
+<div id="contact" class="page detail-page">
+
+    <button class="back-btn" onclick="showPage('menu')">← Back</button>
+
+    <h2 class="detail-heading">Contact Me</h2>
+
+    <p>Let's connect and build something great!</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Email</h3>
+            <p>muhamednaeem2007@gmail.com</p>
+            <a class="btn" href="mailto:muhamednaeem2007@gmail.com">
+                Email Me
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Phone</h3>
+            <p>+91 9894538812</p>
+            <a class="btn" href="tel:+919894538812">
+                Call Me
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>LinkedIn</h3>
+            <p>Connect with me professionally.</p>
+            <a class="btn"
+            href="https://www.linkedin.com/in/muhamed-naeem-j-95155b452/"
+            target="_blank">
+                Visit LinkedIn
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
 
 <footer>
-<p>© 2026 Muhamed Naeem J. All Rights Reserved.</p>
-<p>Designed & Developed by Muhamed Naeem J.</p>
+    <p>Designed & Developed by Muhamed Naeem J.</p>
 </footer>
 
-</div>
 
-
-<!-- EXPLORE FUNCTION -->
+<!-- PAGE NAVIGATION SCRIPT -->
 
 <script>
-function explorePortfolio() {
 
-    document.getElementById("home").style.display = "none";
+function showPage(pageId) {
 
-    document.getElementById("main-content").style.display = "block";
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
 
     window.scrollTo({
         top: 0,
-        behavior: "smooth"
+        behavior: 'smooth'
     });
 
 }
+
 </script>
 
 </body>
