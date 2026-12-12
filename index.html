@@ -5,7 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Muhamed Naeem J | Portfolio</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
+:root {
+    --black: #0B0B0C;
+    --blue: #093E78;
+    --lime: #B7F52A;
+    --white: #ffffff;
+    --muted: #a6b1c2;
+    --glass: rgba(9,62,120,0.16);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -14,37 +25,51 @@
 }
 
 body {
-    background: #080817;
+    background: var(--black);
     color: white;
-    font-family: Arial, sans-serif;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+    radial-gradient(ellipse at 15% 20%, #093e783d, transparent 40%),
+    radial-gradient(ellipse at 85% 80%, #b7f52a12, transparent 35%);
 }
 
 .page {
     display: none;
     min-height: 100vh;
-    animation: fadeIn .5s ease;
+    animation: appear .6s ease;
 }
 
 .page.active {
     display: block;
 }
 
-@keyframes fadeIn {
-    from {opacity: 0; transform: translateY(15px);}
-    to {opacity: 1; transform: translateY(0);}
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-/* COVER PAGE */
+/* HOME */
 
 #home {
     display: none;
+    min-height: 100vh;
     align-items: center;
     justify-content: center;
     text-align: center;
+    position: relative;
+    overflow: hidden;
     background:
-    radial-gradient(circle at 20% 30%, #17174b, transparent 45%),
-    radial-gradient(circle at 80% 70%, #32105c, transparent 45%),
-    #080817;
+    radial-gradient(circle at 50% 50%, #093e7840, transparent 48%),
+    #0B0B0C;
 }
 
 #home.active {
@@ -52,172 +77,335 @@ body {
 }
 
 .landing-content {
+    position: relative;
+    z-index: 5;
     padding: 25px;
 }
 
 .welcome {
-    color: #38e8ff;
-    letter-spacing: 5px;
+    color: var(--lime);
+    font-size: 13px;
+    letter-spacing: 6px;
     margin-bottom: 25px;
 }
 
 #home h1 {
-    font-size: clamp(42px, 9vw, 90px);
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(35px, 7vw, 75px);
+    letter-spacing: 3px;
+    text-shadow: 0 0 30px #093e78;
+}
+
+.name-highlight {
+    color: var(--lime);
 }
 
 .subtitle {
-    color: #cbd5e1;
+    color: var(--muted);
     margin: 25px 0 35px;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
+    font-size: 14px;
+}
+
+/* 3D OBJECT */
+
+.scene {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    perspective: 900px;
+    opacity: .75;
+}
+
+.orb {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+    radial-gradient(circle at 30% 25%, #b7f52a, transparent 8%),
+    radial-gradient(circle at 65% 65%, #093e78, transparent 45%),
+    radial-gradient(circle at 35% 35%, #124f87, #0B0B0C 70%);
+    box-shadow:
+    0 0 45px #093e78,
+    0 0 100px #093e7855,
+    inset -20px -20px 45px #000;
+    animation: rotateOrb 9s linear infinite;
+}
+
+.orb::before {
+    content: "";
+    position: absolute;
+    inset: -22px;
+    border: 2px solid #b7f52a88;
+    border-radius: 50%;
+    transform: rotateX(65deg);
+    box-shadow: 0 0 15px #b7f52a;
+}
+
+.orb::after {
+    content: "";
+    position: absolute;
+    inset: -35px;
+    border: 1px solid #093e78;
+    border-radius: 50%;
+    transform: rotateY(65deg);
+}
+
+@keyframes rotateOrb {
+    from { transform: rotateY(0deg) rotateX(15deg); }
+    to { transform: rotateY(360deg) rotateX(15deg); }
+}
+
+.floating {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: var(--lime);
+    box-shadow: 0 0 20px var(--lime);
+    border-radius: 50%;
+    animation: float 4s ease-in-out infinite;
+}
+
+.f1 { top: 20%; left: 15%; }
+.f2 { bottom: 20%; right: 15%; animation-delay: 1s; }
+.f3 { top: 15%; right: 20%; animation-delay: 2s; }
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
 }
 
 /* BUTTONS */
 
 .btn {
     display: inline-block;
-    padding: 13px 25px;
-    background: linear-gradient(90deg,#9333ea,#2563eb);
-    color: white;
-    border: none;
-    border-radius: 30px;
+    padding: 13px 28px;
+    border-radius: 8px;
+    border: 1px solid var(--lime);
+    background: linear-gradient(120deg, #093E78, #0B0B0C);
+    color: var(--lime);
     text-decoration: none;
-    margin: 8px 5px;
     cursor: pointer;
-    font-size: 15px;
-    transition: .3s;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: .35s;
+    margin: 8px 5px;
 }
 
 .btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 0 20px #9333ea;
+    background: var(--lime);
+    color: var(--black);
+    box-shadow: 0 0 25px #b7f52a88;
+    transform: translateY(-5px);
 }
 
-/* MENU PAGE */
+/* MENU */
 
 #menu {
-    padding: 45px 8%;
+    padding: 55px 8%;
     background:
-    radial-gradient(circle at top right,#25134b,transparent 40%),
-    #080817;
+    radial-gradient(circle at top right, #093e7850, transparent 45%),
+    var(--black);
 }
 
 .heading {
     text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--lime);
+    font-size: clamp(28px, 5vw, 42px);
     margin: 30px 0 15px;
-    color: #38e8ff;
-    font-size: 35px;
+    text-shadow: 0 0 20px #b7f52a55;
 }
 
 .menu-subtitle {
     text-align: center;
-    color: #94a3b8;
-    margin-bottom: 35px;
+    color: var(--muted);
+    margin-bottom: 50px;
 }
 
 .menu-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-    gap: 22px;
-    max-width: 1000px;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 25px;
+    max-width: 1100px;
     margin: auto;
+    perspective: 1000px;
 }
 
 .menu-card {
-    background: linear-gradient(145deg,#171735,#101027);
-    border: 1px solid #34345e;
-    border-radius: 16px;
-    padding: 30px 20px;
+    background: linear-gradient(145deg,
+    rgba(9,62,120,.35),
+    rgba(11,11,12,.95));
+    border: 1px solid #093e78;
+    border-radius: 18px;
+    padding: 35px 22px;
     text-align: center;
     cursor: pointer;
-    transition: .3s;
+    transition: .4s;
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+}
+
+.menu-card::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: var(--lime);
+    filter: blur(90px);
+    opacity: .08;
+    top: -70px;
+    right: -50px;
 }
 
 .menu-card:hover {
-    transform: translateY(-7px);
-    border-color: #38e8ff;
-    box-shadow: 0 10px 25px #9333ea33;
+    transform: translateY(-12px) rotateX(5deg) rotateY(-5deg);
+    border-color: var(--lime);
+    box-shadow: 0 15px 40px #093e7855,
+                0 0 20px #b7f52a22;
 }
 
 .menu-card h3 {
-    color: #c084fc;
+    color: var(--lime);
     margin-bottom: 12px;
     font-size: 21px;
 }
 
 .menu-card p {
-    color: #cbd5e1;
+    color: var(--muted);
     font-size: 14px;
 }
 
 /* DETAIL PAGES */
 
 .detail-page {
-    padding: 40px 8%;
-    min-height: 100vh;
-    background: #0c0c20;
+    padding: 55px 8%;
+    background:
+    radial-gradient(circle at top right, #093e7835, transparent 40%),
+    var(--black);
 }
 
 .detail-heading {
-    color: #38e8ff;
-    font-size: 32px;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--lime);
+    font-size: clamp(25px, 4vw, 36px);
     margin: 30px 0;
+    text-shadow: 0 0 15px #b7f52a44;
 }
 
 .detail-page p {
-    color: #cbd5e1;
-    line-height: 1.8;
+    color: var(--muted);
+    line-height: 1.9;
     margin-bottom: 12px;
 }
 
-.back-btn {
-    background: linear-gradient(90deg,#9333ea,#2563eb);
-    color: white;
-    border: none;
-    border-radius: 25px;
-    padding: 12px 22px;
-    cursor: pointer;
-    font-size: 15px;
-}
+/* CARDS */
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-    gap: 22px;
-    margin-top: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(230px,1fr));
+    gap: 25px;
+    margin-top: 35px;
+    perspective: 1000px;
 }
 
 .card {
-    background: linear-gradient(145deg,#171735,#101027);
-    border: 1px solid #34345e;
-    border-radius: 16px;
-    padding: 25px;
-    transition: .3s;
+    background: linear-gradient(145deg,
+    rgba(9,62,120,.35),
+    rgba(11,11,12,.95));
+    border: 1px solid #093e78;
+    border-radius: 18px;
+    padding: 28px;
+    transition: .4s;
+    transform-style: preserve-3d;
+    position: relative;
+    overflow-wrap: anywhere;
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    border-color: #a855f7;
+    transform: translateY(-8px) rotateX(3deg);
+    border-color: var(--lime);
+    box-shadow: 0 15px 35px #093e7855;
 }
 
 .card h3 {
-    color: #c084fc;
+    color: var(--lime);
     margin-bottom: 15px;
+    font-size: 19px;
 }
 
 .card p {
+    color: var(--muted);
     font-size: 14px;
 }
 
+.card .btn {
+    margin-top: 15px;
+}
+
+/* CERTIFICATES */
+
+#certificates .card {
+    border-top: 3px solid var(--lime);
+}
+
+/* CONTACT */
+
+#contact .card {
+    min-height: 190px;
+}
+
+/* FOOTER */
+
 footer {
-    background: #080817;
+    background: #08090a;
     text-align: center;
     padding: 25px;
-    color: #94a3b8;
+    color: var(--muted);
+    border-top: 1px solid #093e78;
+    font-size: 13px;
 }
+
+/* RESPONSIVE */
 
 @media(max-width:600px) {
     #menu, .detail-page {
         padding: 30px 6%;
+    }
+
+    .scene {
+        width: 200px;
+        height: 200px;
+        opacity: .45;
+    }
+
+    #home h1 {
+        font-size: 36px;
+    }
+
+    .welcome {
+        letter-spacing: 3px;
+        font-size: 11px;
+    }
+
+    .subtitle {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .menu-grid, .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
 }
 </style>
@@ -225,77 +413,88 @@ footer {
 
 <body>
 
-<!-- PAGE 1: COVER -->
+<!-- HOME PAGE -->
 
 <div id="home" class="page active">
-    <div class="landing-content">
-        <p class="welcome">WELCOME TO MY PORTFOLIO</p>
 
-        <h1>MUHAMED NAEEM J</h1>
+    <div class="scene">
+        <div class="orb"></div>
+        <div class="floating f1"></div>
+        <div class="floating f2"></div>
+        <div class="floating f3"></div>
+    </div>
+
+    <div class="landing-content">
+
+        <p class="welcome">WELCOME TO MY DIGITAL WORLD</p>
+
+        <h1>MUHAMED <span class="name-highlight">NAEEM J</span></h1>
 
         <p class="subtitle">
-            COMPUTER SCIENCE ENGINEERING STUDENT
+        COMPUTER SCIENCE ENGINEERING STUDENT
         </p>
 
         <button class="btn" onclick="showPage('menu')">
-            EXPLORE
+            EXPLORE MY WORLD →
         </button>
+
     </div>
+
 </div>
 
 
-<!-- PAGE 2: MENU -->
+<!-- MENU PAGE -->
 
 <div id="menu" class="page">
- 
 
     <h1 class="heading">MY PORTFOLIO</h1>
+
     <p class="menu-subtitle">
-        Explore my profile and professional journey
+    Explore my profile and professional journey
     </p>
 
     <div class="menu-grid">
 
         <div class="menu-card" onclick="showPage('about')">
-            <h3>About Me</h3>
+            <h3>01 / About Me</h3>
             <p>Know more about me</p>
         </div>
 
         <div class="menu-card" onclick="showPage('education')">
-            <h3>Education</h3>
+            <h3>02 / Education</h3>
             <p>My academic background</p>
         </div>
 
         <div class="menu-card" onclick="showPage('skills')">
-            <h3>Skills</h3>
+            <h3>03 / Skills</h3>
             <p>My technical expertise</p>
         </div>
 
         <div class="menu-card" onclick="showPage('projects')">
-            <h3>Projects</h3>
+            <h3>04 / Projects</h3>
             <p>My development projects</p>
         </div>
 
         <div class="menu-card" onclick="showPage('certificates')">
-            <h3>Certificates</h3>
+            <h3>05 / Certificates</h3>
             <p>My course certifications</p>
         </div>
 
         <div class="menu-card" onclick="showPage('contact')">
-            <h3>Contact</h3>
+            <h3>06 / Contact</h3>
             <p>Connect with me</p>
         </div>
 
     </div>
 
     <footer>
-        <p>© 2026 Muhamed Naeem J</p>
+        © 2026 Muhamed Naeem J
     </footer>
 
 </div>
 
 
-<!-- ABOUT PAGE -->
+<!-- ABOUT -->
 
 <div id="about" class="page detail-page">
 
@@ -331,7 +530,7 @@ footer {
 </div>
 
 
-<!-- EDUCATION PAGE -->
+<!-- EDUCATION -->
 
 <div id="education" class="page detail-page">
 
@@ -351,7 +550,7 @@ footer {
 </div>
 
 
-<!-- SKILLS PAGE -->
+<!-- SKILLS -->
 
 <div id="skills" class="page detail-page">
 
@@ -384,7 +583,7 @@ footer {
 </div>
 
 
-<!-- PROJECTS PAGE -->
+<!-- PROJECTS -->
 
 <div id="projects" class="page detail-page">
 
@@ -418,22 +617,23 @@ footer {
             </p>
         </div>
 
-   <div class="card">
-    <h3>FindIt – Smart Lost & Found Platform</h3>
+        <div class="card">
+            <h3>FindIt – Smart Lost & Found Platform</h3>
+            <p>
+            A smart web-based platform that helps users
+            report, search and recover lost belongings.
+            Includes user registration, item reporting,
+            search filters, Smart Match alerts and
+            an Admin Dashboard.
+            </p>
+        </div>
 
-    <p>
-        A smart web-based platform that helps users
-        report, search and recover lost belongings.
-        Includes user registration, item reporting,
-        search filters, Smart Match alerts and
-        an Admin Dashboard.
-    </p>
+    </div>
 
 </div>
-         </div>
-</div>
 
-<!-- CERTIFICATES PAGE -->
+
+<!-- CERTIFICATES -->
 
 <div id="certificates" class="page detail-page">
 
@@ -446,33 +646,25 @@ footer {
         <div class="card">
             <h3>Build a Free Website with WordPress</h3>
             <p>Coursera Project Network</p>
-            <a class="btn"
-            href="certificates/Course%20era%20Naeem%201.pdf"
-            target="_blank">View Certificate</a>
+            <a class="btn" href="certificates/Course%20era%20Naeem%201.pdf" target="_blank">View Certificate</a>
         </div>
 
         <div class="card">
             <h3>User-Centric Computing for Human-Computer Interaction</h3>
             <p>NPTEL</p>
-            <a class="btn"
-            href="certificates/Nptel%20certificate%20.pdf"
-            target="_blank">View Certificate</a>
+            <a class="btn" href="certificates/Nptel%20certificate%20.pdf" target="_blank">View Certificate</a>
         </div>
 
         <div class="card">
             <h3>Getting Started with Microsoft Excel</h3>
             <p>Coursera</p>
-            <a class="btn"
-            href="certificates/course%20era%20naeem%202.%20%281%29.jpg"
-            target="_blank">View Certificate</a>
+            <a class="btn" href="certificates/course%20era%20naeem%202.%20%281%29.jpg" target="_blank">View Certificate</a>
         </div>
 
         <div class="card">
             <h3>Emergence of Artificial Intelligence, Machine Learning & Computing Powers</h3>
             <p>National Conference – NCEAIMLCP'25</p>
-            <a class="btn"
-            href="certificates/Muhamed%20naeem.pdf"
-            target="_blank">View Certificate</a>
+            <a class="btn" href="certificates/Muhamed%20naeem.pdf" target="_blank">View Certificate</a>
         </div>
 
     </div>
@@ -480,7 +672,7 @@ footer {
 </div>
 
 
-<!-- CONTACT PAGE -->
+<!-- CONTACT -->
 
 <div id="contact" class="page detail-page">
 
@@ -493,27 +685,19 @@ footer {
         <div class="card">
             <h3>Email</h3>
             <p>muhamednaeem2007@gmail.com</p>
-            <a class="btn" href="mailto:muhamednaeem2007@gmail.com">
-                Email Me
-            </a>
+            <a class="btn" href="mailto:muhamednaeem2007@gmail.com">Email Me</a>
         </div>
 
         <div class="card">
             <h3>Phone</h3>
             <p>+91 9894538812</p>
-            <a class="btn" href="tel:+919894538812">
-                Call Me
-            </a>
+            <a class="btn" href="tel:+919894538812">Call Me</a>
         </div>
 
         <div class="card">
             <h3>LinkedIn</h3>
             <p>Connect with me professionally.</p>
-            <a class="btn"
-            href="https://www.linkedin.com/in/muhamed-naeem-j-95155b452/"
-            target="_blank">
-                Visit LinkedIn
-            </a>
+            <a class="btn" href="https://www.linkedin.com/in/muhamed-naeem-j-95155b452/" target="_blank">Visit LinkedIn</a>
         </div>
 
     </div>
@@ -522,21 +706,37 @@ footer {
 
 
 <footer>
-
-<p>© 2026 Muhamed Naeem J. All Rights Reserved.</p>
-
-<p>Designed & Developed by Muhamed Naeem J.</p>
-
+    <p>© 2026 Muhamed Naeem J. All Rights Reserved.</p>
+    <p>Designed & Developed by Muhamed Naeem J.</p>
 </footer>
 
-
-<!-- PAGE NAVIGATION SCRIPT -->
 
 <script>
 
 let currentPage = "home";
 
+function displayPage(pageId) {
+
+    const target = document.getElementById(pageId);
+
+    if (!target) return;
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    target.classList.add("active");
+
+    currentPage = pageId;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
 function showPage(pageId) {
+
     if (pageId === currentPage) return;
 
     history.pushState(
@@ -548,21 +748,12 @@ function showPage(pageId) {
     displayPage(pageId);
 }
 
-function displayPage(pageId) {
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-    });
-
-    document.getElementById(pageId).classList.add("active");
-
-    currentPage = pageId;
-
-    window.scrollTo(0, 0);
-}
-
 window.addEventListener("popstate", function(event) {
+
     const pageId = event.state?.page || "home";
+
     displayPage(pageId);
+
 });
 
 history.replaceState(
@@ -570,8 +761,6 @@ history.replaceState(
     "",
     "#home"
 );
-
-
 
 </script>
 
